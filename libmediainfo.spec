@@ -7,9 +7,9 @@
 
 Summary:	Supplies technical and tag information about a video or audio file
 Name:	libmediainfo
-Version:		26.05
+Version:		26.10
 Release:		1
-License:		BSD
+License:		BSD-2-Clause
 Group:	System/Libraries
 Url:		https://mediaarea.net/
 Source0:	https://mediaarea.net/download/source/libmediainfo/%{version}/%{name}_%{version}.tar.bz2
@@ -43,6 +43,7 @@ MediaInfo supplies technical and tag information about a video or audio file.
 This package contains the shared library for MediaInfo.
 
 %files -n %{libname}
+%license LICENSE
 %doc History.txt License.html ReadMe.txt
 %{_libdir}/%{name}.so.%{major}*
 
@@ -70,7 +71,7 @@ Include files and mandatory libraries for development.
 %prep
 %autosetup -p1 -n MediaInfoLib
 
-# Drop hidden git control file
+# Drop hidden files
 rm -f Source/Example/HowToUse_Dll-rs/.gitignore
 
 # Rename files
@@ -86,7 +87,7 @@ sed -i -e "s|-O2||" Project/GNU/Library/configure.ac
 
 
 %build
-# Slibtool won't work with libmediainfo
+# Slibtool won't work with libmediainfo: no shared library built
 ln -sf %{_bindir}/libtoolize slibtoolize
 export PATH=$PWD:$PATH
 export LIBTOOLIZE=%{_bindir}/libtoolize
@@ -128,10 +129,8 @@ install -m 644 Source/MediaInfoDLL/MediaInfoDLL.cs %{buildroot}%{_includedir}/Me
 install -m 644 Source/MediaInfoDLL/MediaInfoDLL.*.java %{buildroot}%{_includedir}/MediaInfoDLL
 install -m 644 Source/MediaInfoDLL/MediaInfoDLL*.py %{buildroot}%{_includedir}/MediaInfoDLL
 
-# Fix and install the provided .pc file
-sed -i -e 's|Version: |Version: %{version}|g' Project/GNU/Library/%{name}.pc
-sed -i -e '/Libs_Static.*/d' Project/GNU/Library/%{name}.pc
-install -Dm 644 Project/GNU/Library/%{name}.pc %{buildroot}%{_libdir}/pkgconfig/%{name}.pc
+# Fix the provided .pc file
+sed -i -e '/Libs_Static.*/d' %{buildroot}%{_libdir}/pkgconfig/%{name}.pc
 
-# We don't want this
+# We don't want those
 #rm -rf %%{buildroot}%%{_libdir}/libmediainfo.la
