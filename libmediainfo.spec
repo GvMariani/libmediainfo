@@ -7,7 +7,7 @@
 
 Summary:	Supplies technical and tag information about a video or audio file
 Name:	libmediainfo
-Version:		26.10
+Version:		26.12
 Release:		1
 License:		BSD-2-Clause
 Group:	System/Libraries
@@ -23,7 +23,7 @@ BuildRequires:		libtool-base
 BuildRequires:		make
 BuildRequires:		pkgconfig(libcurl)
 BuildRequires:		pkgconfig(libmms) >= 0.6.4
-BuildRequires:		pkgconfig(libzen) >= 0.4.41
+BuildRequires:		pkgconfig(libzen) >= 0.4.42
 BuildRequires:		pkgconfig(tinyxml2) >= 6.0.0
 BuildRequires:		pkgconfig(zlib)
 
